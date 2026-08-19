@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prathamesh Hon | Frontend Engineer & Builder</title>
+<meta name="description" content="Prathamesh Hon — Computer Engineering student, Frontend Engineering Intern @ Fly Rank AI, Co-Founder @ UnProf." />
+<meta name="theme-color" content="#121212" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "neo-yellow": "#FBFF48",
+          "neo-pink": "#FF70A6",
+          "neo-blue": "#3B82F6",
+          "neo-green": "#33FF57",
+          "neo-purple": "#fd0000",
+          "neo-orange": "#FF9F1C",
+          "neo-red": "#FF2A2A",
+          "neo-white": "#FFFDF5",
+          "neo-black": "#121212",
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', "sans-serif"],
+          mono: ['"JetBrains Mono"', "monospace"],
+        },
+        boxShadow: {
+          hard: "4px 4px 0px 0px #000",
+          "hard-sm": "2px 2px 0px 0px #000",
+          "hard-lg": "8px 8px 0px 0px #000",
+          "hard-xl": "12px 12px 0px 0px #000",
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  body {
+    cursor: none;
+    background-color: #fffdf5;
+    background-image:
+      radial-gradient(#000 1px, transparent 1px),
+      linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+      linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+    background-size: 40px 40px, 100px 100px, 100px 100px;
+  }
+  #cursor {
+    pointer-events: none;
+    position: fixed;
+    z-index: 9999;
+    transition: width .2s, height .2s, background-color .2s, transform .1s;
+  }
+  .marquee-container { overflow: hidden; }
+  .marquee-content { display: flex; animation: scroll 40s linear infinite; width: max-content; }
+  .marquee-container:hover .marquee-content { animation-play-state: paused; }
+  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .reveal { opacity: 0; transform: translateY(40px); transition: all .6s cubic-bezier(.25,1,.5,1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .glitch-hover:hover { animation: glitch-anim .3s cubic-bezier(.25,.46,.45,.94) both infinite; color: #ff2a2a; }
+  @keyframes glitch-anim {
+    0% { transform: translate(0); } 20% { transform: translate(-2px,2px); }
+    40% { transform: translate(-2px,-2px); } 60% { transform: translate(2px,2px); }
+    80% { transform: translate(2px,-2px); } 100% { transform: translate(0); }
+  }
+  ::-webkit-scrollbar { width: 14px; }
+  ::-webkit-scrollbar-track { background: #fffdf5; border-left: 2px solid #000; }
+  ::-webkit-scrollbar-thumb { background: #fbff48; border: 2px solid #000; box-shadow: 2px 2px 0 0 #000; }
+  ::-webkit-scrollbar-thumb:hover { background: #ff70a6; }
+  html.is-loading { overflow: hidden; }
+  .preloader {
+    position: fixed; inset: 0; z-index: 99999; background-color: #fffdf5;
+    background-image: radial-gradient(#000 1.2px, transparent 1.2px);
+    background-size: 30px 30px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    transition: transform 1.3s cubic-bezier(.77,0,.175,1), opacity 1.2s cubic-bezier(.77,0,.175,1);
+  }
+  .preloader-exit { transform: translateY(-100%); opacity: .95; pointer-events: none; }
+  .cyber-core-container { position: relative; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; }
+  .orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed #000; animation: spin-cw 8s linear infinite; }
+  .orbit-ring-2 { position: absolute; inset: -15px; border-radius: 50%; border: 3px solid transparent; border-top-color: #ff70a6; border-bottom-color: #3b82f6; animation: spin-ccw 4s cubic-bezier(.68,-.55,.265,1.55) infinite; }
+  .orbit-ring-3 { position: absolute; inset: -30px; border-radius: 50%; border: 2px dotted #33ff57; animation: spin-cw 12s linear infinite; }
+  .pulse-core { width: 90px; height: 90px; background: #fbff48; border: 4px solid #000; box-shadow: 6px 6px 0px #000; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 1.8rem; animation: core-bounce 1.5s ease-in-out infinite alternate; z-index: 2; }
+  @keyframes spin-cw { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  @keyframes spin-ccw { 0% { transform: rotate(0); } 100% { transform: rotate(-360deg); } }
+  @keyframes core-bounce { 0% { transform: scale(.9) rotate(-4deg); box-shadow: 4px 4px 0 #000; } 100% { transform: scale(1.1) rotate(4deg); box-shadow: 10px 10px 0 #000; background: #33ff57; } }
+  .cyber-terminal-box { background: #fff; color: #000; border: 3px solid #000; box-shadow: 5px 5px 0 #000; padding: .6rem 1.4rem; font-family: "JetBrains Mono", monospace; font-size: .95rem; font-weight: 700; letter-spacing: .1em; display: flex; align-items: center; gap: .5rem; }
+  .terminal-cursor { display: inline-block; width: 8px; height: 16px; background: #030303; animation: blink .6s infinite alternate; }
+  @keyframes blink { 0% { opacity: 0; } 100% { opacity: 1; } }
+  .preloader-percent { font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 3rem; text-shadow: 4px 4px 0px #fbff48; }
+  .preloader-bar-track { width: 280px; height: 16px; border: 3px solid #000; background: #fff; overflow: hidden; box-shadow: 4px 4px 0 0 #000; }
+  .preloader-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#fbff48,#ff70a6,#33ff57); background-size: 200% 100%; animation: gradient-shift 2s linear infinite; transition: width .1s linear; }
+  @keyframes gradient-shift { 0% { background-position: 0 50%; } 100% { background-position: 100% 50%; } }
+  .hero-reveal, .hero-reveal-top { opacity: 0; transition: opacity .8s cubic-bezier(.25,1,.5,1), transform .8s cubic-bezier(.25,1,.5,1); }
+  .hero-reveal { transform: translateY(40px); }
+  .hero-reveal-top { transform: translateY(-24px); }
+  .hero-reveal.active, .hero-reveal-top.active { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+
+<body class="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow">
+
+<div id="preloader" class="preloader" role="status" aria-live="polite">
+  <div class="cyber-core-container">
+    <div class="orbit-ring"></div>
+    <div class="orbit-ring-2"></div>
+    <div class="orbit-ring-3"></div>
+    <div class="pulse-core">DEV</div>
+  </div>
+  <div class="preloader-percent" id="preloaderPercent">00%</div>
+  <div class="preloader-bar-track"><div class="preloader-bar-fill" id="preloaderBar"></div></div>
+  <div class="cyber-terminal-box">
+    <span>&gt;</span> <span id="cyberText">BOOTING CORE ENGINE...</span><span class="terminal-cursor"></span>
+  </div>
+</div>
+
+<div id="cursor" class="w-6 h-6 bg-neo-yellow/70 rounded-full border-2 border-black hidden lg:block"></div>
+
+<div class="fixed top-0 left-0 h-2 bg-neo-green z-[60] border-b-2 border-black transition-all duration-75" id="progressBar" style="width:0%"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 px-4 py-4 pointer-events-none">
+  <div class="max-w-7xl mx-auto flex justify-between items-center pointer-events-auto hero-reveal-top">
+    <a href="https://prathameshhon.github.io" class="bg-neo-white border-2 border-black px-4 py-1 text-2xl font-black shadow-hard hover:bg-neo-yellow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-hover">
+      prathameshhon.github.io
+    </a>
+    <div class="hidden md:flex gap-3 bg-white border-2 border-black p-2 shadow-hard flex-wrap">
+      <a href="#about" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/ABOUT</a>
+      <a href="#experience" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/LOGS</a>
+      <a href="#skills" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/SKILLS</a>
+      <a href="#projects" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/WORK</a>
+      <a href="#education" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/EDU</a>
+      <a href="#achievements" class="px-3 py-1 font-mono font-bold text-xs hover:bg-black hover:text-white transition-colors cursor-hover">/AWARDS</a>
+      <a href="#contact" class="px-3 py-1 font-mono font-bold text-xs bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover">HIRE ME</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-screen flex flex-col justify-center items-center px-4 pt-20 relative overflow-hidden border-b-4 border-black">
+  <div class="absolute top-1/3 left-[10%] w-16 h-16 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden lg:block rotate-12"></div>
+  <div class="absolute bottom-1/3 right-[10%] w-24 h-24 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden lg:block animate-pulse"></div>
+  <div class="absolute top-20 right-20 text-9xl opacity-5 font-black select-none pointer-events-none">PRATHAMESH</div>
+
+  <div class="relative z-10 text-center max-w-5xl">
+    <div class="inline-block bg-neo-white border-2 border-black px-4 py-1 mb-6 shadow-hard rotate-[-2deg] hero-reveal">
+      <span class="font-mono font-bold text-neo-green bg-black px-2 mr-2">●</span>
+      <span class="font-mono font-bold">FRONTEND ENGINEERING INTERN @ FLY RANK AI</span>
+    </div>
+
+    <h1 class="text-[13vw] md:text-[9vw] leading-[0.85] font-black uppercase tracking-tighter mb-6 hero-reveal">
+      PRATHAMESH<br />
+      <span class="text-white" style="-webkit-text-stroke: 3px black">HON</span>
+    </h1>
+
+    <p class="font-mono text-lg md:text-2xl max-w-2xl mx-auto mb-10 bg-neo-yellow border-2 border-black p-4 shadow-hard hero-reveal rotate-1">
+      Computer Engineering @ Sanjivani COEK. Building things that matter. <br />
+      <b>C++ • Python • Java • JavaScript • DSA</b>
+    </p>
+
+    <div class="flex flex-col md:flex-row justify-center gap-6 hero-reveal">
+      <a href="#projects" class="bg-black text-white border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-green hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
+        VIEW PROJECTS
+      </a>
+      <a
+            href="Prathamesh resume - Copy (1).pdf"
+            download
+            class="bg-neo-white text-black border-2 border-black px-10 py-5 text-xl font-bold shadow-hard hover:bg-neo-pink hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover flex items-center justify-center gap-2"
+          >
+            <i class="ri-download-line"></i> DOWNLOAD CV
+          </a>
+    </div>
+  </div>
+</section>
+
+<div class="border-b-4 border-black bg-neo-blue py-3 relative z-20">
+  <div class="marquee-container font-mono font-bold text-2xl text-white">
+    <div class="marquee-content">
+      /// OPEN TO SDE INTERNSHIPS /// WEB DEVELOPMENT PROJECTS /// TECH COLLABORATIONS /// STARTUP DISCUSSIONS /// ALWAYS HAPPY TO CONNECT WITH BUILDERS ///
+      OPEN TO SDE INTERNSHIPS /// WEB DEVELOPMENT PROJECTS /// TECH COLLABORATIONS /// STARTUP DISCUSSIONS ///
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-4 max-w-7xl mx-auto border-x-4 border-black bg-white my-12 shadow-hard-lg">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="md:col-span-4 reveal">
+      <div class="aspect-square bg-gray-200 border-4 border-black relative shadow-hard overflow-hidden group">
+        <img src="1786198707463.png" alt="Prathamesh Hon" loading="lazy" decoding="async" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" />
+        <span class="absolute top-2 left-2 bg-neo-red text-white px-2 font-mono text-xs border border-black z-10">PRATHAMESH</span>
+      </div>
+    </div>
+    <div class="md:col-span-8 flex flex-col justify-center reveal">
+      <h2 class="text-6xl font-black uppercase mb-6">Who am I?</h2>
+      <p class="font-mono text-xl leading-relaxed mb-6">
+        I'm Prathamesh Hon, a Computer Engineering student at Sanjivani COEK who believes in
+        <span class="bg-neo-yellow px-1 border border-black">building things that matter</span>
+        — from frontend products to a startup for blue-collar employment.
+      </p>
+      <p class="font-mono text-lg mb-8 text-gray-600 border-l-4 border-neo-purple pl-4">
+        > Frontend Engineering Intern at Fly Rank AI (Chicago, Remote).<br />
+        > Co-Founder of UnProf — a 200+ member employment-platform startup.<br />
+        > Leading Cybersecurity Club & GeeksforGeeks Club at SCOEK.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <div class="bg-neo-black text-white px-4 py-2 font-mono text-sm">LOCATION: KOPARGAON, MAHARASHTRA</div>
+        <div class="bg-neo-green text-black px-4 py-2 font-mono text-sm border-2 border-black">STATUS: AVAILABLE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-20 px-4 max-w-7xl mx-auto">
+  <h2 class="text-6xl md:text-7xl font-black uppercase mb-12 tracking-tighter">Experience<span class="text-neo-red": "#FF2A2A">_Log</span></h2>
+  <div class="space-y-6">
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-3">
+        <h3 class="text-2xl font-black uppercase">Frontend Engineering Intern &middot; Fly Rank AI (Chicago, USA — Remote)</h3>
+        <span class="font-mono bg-neo-yellow border-2 border-black px-3 py-1 text-sm font-bold">JUL'26 - PRESENT</span>
+      </div>
+      <ul class="font-mono text-sm space-y-1 text-gray-700 list-disc list-inside">
+        <li>Engineered a responsive frontend application as a capstone project using React.js and JavaScript</li>
+        <li>Collaborated with mentors to develop, debug, and optimize application features, delivering a scalable experience</li>
+      </ul>
+    </div>
+
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-3">
+        <h3 class="text-2xl font-black uppercase">Co-Founder &middot; UnProf, Pune</h3>
+        <span class="font-mono bg-neo-yellow border-2 border-black px-3 py-1 text-sm font-bold">OCT'25 - PRESENT</span>
+      </div>
+      <ul class="font-mono text-sm space-y-1 text-gray-700 list-disc list-inside">
+        <li>Founded UnProf, leading a 200+ member startup building a scalable employment platform for blue-collar workers across India</li>
+        <li>Executed a 100+ participant vulnerability assessment bootcamp, enabling real-world security concepts</li>
+      </ul>
+    </div>
+
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-3">
+        <h3 class="text-2xl font-black uppercase">Advisory Lead &middot; GeeksforGeeks Club, SCOEK</h3>
+        <span class="font-mono bg-neo-yellow border-2 border-black px-3 py-1 text-sm font-bold">FEB'26 - PRESENT</span>
+      </div>
+      <ul class="font-mono text-sm space-y-1 text-gray-700 list-disc list-inside">
+        <li>Led the planning for 90+ participants, ensuring seamless event delivery through cross-team collaboration</li>
+        <li>Coordinated with the team to streamline event logistics and technical coordination, fostering the coding community</li>
+      </ul>
+    </div>
+
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-3">
+        <h3 class="text-2xl font-black uppercase">Technical Head &middot; Cybersecurity Club, SCOEK</h3>
+        <span class="font-mono bg-neo-yellow border-2 border-black px-3 py-1 text-sm font-bold">DEC'25 - PRESENT</span>
+      </div>
+      <ul class="font-mono text-sm space-y-1 text-gray-700 list-disc list-inside">
+        <li>Directed a Police Cyber Cell session engaging 300+ students in cybersecurity awareness across campus</li>
+      </ul>
+    </div>
+
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-3">
+        <h3 class="text-2xl font-black uppercase">Content Creator &middot; YouTube (Remote)</h3>
+        <span class="font-mono bg-neo-yellow border-2 border-black px-3 py-1 text-sm font-bold">JUL'22 - PRESENT</span>
+      </div>
+      <ul class="font-mono text-sm space-y-1 text-gray-700 list-disc list-inside">
+        <li>Scaled an educational YouTube channel to 6.5k+ subscribers and 750k+ views by optimizing content strategy and audience engagement</li>
+        <li>Leveraged analytics, SEO, and content optimization to produce 65+ educational videos for students across Maharashtra</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden">
+  <div class="absolute inset-0 opacity-20" style="background-image:linear-gradient(#333 1px,transparent 1px),linear-gradient(90deg,#333 1px,transparent 1px);background-size:40px 40px;"></div>
+  <div class="max-w-[1400px] mx-auto px-4 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-4 border-white pb-4">
+      <h2 class="text-6xl md:text-8xl font-black uppercase text-white tracking-tighter">TECH<span class="text-neo-green">_STACK</span></h2>
+      <div class="flex items-center gap-2 mb-2 md:mb-4">
+        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+        <p class="font-mono text-neo-green text-sm font-bold">/// SYSTEM_OPTIMIZED</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center md:justify-start" id="skillGrid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+```html
+<section id="projects" class="py-24 bg-neo-yellow border-t-4 border-black px-4 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+
+    <h2 class="text-6xl md:text-9xl font-black mb-16 uppercase tracking-tighter text-white"
+        style="-webkit-text-stroke:3px black">
+      Selected Works
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12" id="projectGrid">
+
+      <!-- ==================== PROJECT 1 ==================== -->
+      <article class="reveal group bg-white border-4 border-black p-4 shadow-hard">
+
+        <!-- Project Thumbnail -->
+        <div class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6">
+          <img
+            src="Best-budget-expense-tracker-apps.webp"
+            alt="Personal Finance Manager Project"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          >
+        </div>
+
+        <div class="flex justify-between items-start">
+          <div>
+
+            <h3 class="text-4xl font-black uppercase mb-2 group-hover:text-neo-red transition-colors glitch-hover">
+              Personal Finance Manager
+            </h3>
+
+            <p class="font-mono text-sm mb-4 max-w-xs">
+              Python-powered finance manager with automated budgeting,
+              expense categorization and analytics, plus real-time Excel
+              reporting and visualization pipelines built with Pandas.
+            </p>
+
+            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
+              <span class="bg-neo-black text-white px-2 py-1">PYTHON</span>
+              <span class="bg-neo-black text-white px-2 py-1">PANDAS</span>
+              <span class="bg-neo-black text-white px-2 py-1">FEB'26-MAY'26</span>
+            </div>
+
+          </div>
+
+          <a
+            href="https://finance-tracker-py.streamlit.app/"
+            aria-label="View Personal Finance Manager"
+            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm"
+          >
+            <i class="ri-arrow-right-up-line text-2xl"></i>
+          </a>
+
+        </div>
+      </article>
+
+
+      <!-- ==================== PROJECT 2 ==================== -->
+      <article class="reveal group bg-white border-4 border-black p-4 shadow-hard mt-0 md:mt-20">
+
+        <!-- Project Thumbnail -->
+        <div class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-6">
+          <img
+            src="scoek.jpg"
+            alt="SCOEK Computer Department Portal"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          >
+        </div>
+
+        <div class="flex justify-between items-start">
+          <div>
+
+            <h3 class="text-4xl font-black uppercase mb-2 group-hover:text-neo-blue transition-colors glitch-hover">
+              SCOEK Comp Dept Portal
+            </h3>
+
+            <p class="font-mono text-sm mb-4 max-w-xs">
+              Full-stack department portal with PRN authentication,
+              role-based access, and content management. Responsive UI
+              with dark/light themes for accessibility.
+            </p>
+
+            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
+              <span class="bg-neo-black text-white px-2 py-1">JAVASCRIPT</span>
+              <span class="bg-neo-black text-white px-2 py-1">FULLSTACK</span>
+              <span class="bg-neo-black text-white px-2 py-1">OCT'25-NOV'25</span>
+            </div>
+
+          </div>
+
+          <a
+            href="https://sanjivanicollege.netlify.app/"
+            aria-label="View SCOEK Computer Department Portal"
+            class="w-12 h-12 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm"
+          >
+            <i class="ri-arrow-right-up-line text-2xl"></i>
+          </a>
+
+        </div>
+      </article>
+
+    </div>
+
+    <p class="font-mono text-sm mt-8 bg-white inline-block px-3 py-2 border-2 border-black">
+      // more projects on
+      <a
+        href="https://github.com/PrathameshHon"
+        class="underline cursor-hover"
+      >
+        github.com/PrathameshHon
+      </a>
+    </p>
+
+  </div>
+</section>
+```
+
+
+<!-- EDUCATION -->
+<section id="education" class="py-20 px-4 max-w-7xl mx-auto">
+  <h2 class="text-6xl md:text-7xl font-black uppercase mb-12 tracking-tighter">Academic<span class="text-neo-blue">_Journey</span></h2>
+  <div class="space-y-6">
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-2">
+        <h3 class="text-2xl font-black uppercase">B.Tech, Computer Engineering &middot; Sanjivani COEK</h3>
+        <span class="font-mono bg-neo-blue text-white border-2 border-black px-3 py-1 text-sm font-bold">2025 - 2029</span>
+      </div>
+      <p class="font-mono text-sm text-gray-700">GPA: 8.5 / 10 &nbsp;|&nbsp; PRN: 0125UCSM1113</p>
+    </div>
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-2">
+        <h3 class="text-2xl font-black uppercase">HSC (PCM) &middot; Shree Ganesh Jr College</h3>
+        <span class="font-mono bg-neo-blue text-white border-2 border-black px-3 py-1 text-sm font-bold">2023 - 2025</span>
+      </div>
+      <p class="font-mono text-sm text-gray-700">76.33% &nbsp;|&nbsp; Awarded Outstanding Performing Student in JEE</p>
+    </div>
+    <div class="bg-white border-4 border-black p-6 shadow-hard reveal">
+      <div class="flex flex-col md:flex-row justify-between md:items-center mb-2">
+        <h3 class="text-2xl font-black uppercase">SSC &middot; NESC</h3>
+        <span class="font-mono bg-neo-blue text-white border-2 border-black px-3 py-1 text-sm font-bold">2017 - 2023</span>
+      </div>
+      <p class="font-mono text-sm text-gray-700">93.00% &nbsp;|&nbsp; Speaker and anchor at NESC in various programs</p>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS / ACHIEVEMENTS -->
+<section id="achievements" class="py-20 px-4 bg-white border-y-4 border-black">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-6xl md:text-7xl font-black uppercase mb-12 tracking-tighter">Honors &amp; <span class="text-neo-orange">Awards</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="border-4 border-black p-6 shadow-hard reveal">
+        <i class="ri-trophy-line text-3xl mb-3 text-neo-orange"></i>
+        <h3 class="font-black uppercase mb-1">5-Star HackerRank</h3>
+        <p class="font-mono text-xs text-gray-600">50+ algorithmic problems solved</p>
+      </div>
+      <div class="border-4 border-black p-6 shadow-hard reveal">
+        <i class="ri-trophy-line text-3xl mb-3 text-neo-orange"></i>
+        <h3 class="font-black uppercase mb-1">Outstanding Performing Student — JEE</h3>
+        <p class="font-mono text-xs text-gray-600">Shree Ganesh Jr College</p>
+      </div>
+      <div class="border-4 border-black p-6 shadow-hard reveal">
+        <i class="ri-trophy-line text-3xl mb-3 text-neo-orange"></i>
+        <h3 class="font-black uppercase mb-1">93% in SSC Board</h3>
+        <p class="font-mono text-xs text-gray-600">NESC</p>
+      </div>
+      <div class="border-4 border-black p-6 shadow-hard reveal">
+        <i class="ri-trophy-line text-3xl mb-3 text-neo-orange"></i>
+        <h3 class="font-black uppercase mb-1">Speaker & Anchor</h3>
+        <p class="font-mono text-xs text-gray-600">Various programs at NESC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-4 max-w-5xl mx-auto">
+  <div class="bg-white border-4 border-black shadow-hard-xl p-8 md:p-12 relative reveal mt-12">
+    <div class="absolute -top-10 -left-6 bg-neo-yellow border-4 border-black px-6 py-2 shadow-hard rotate-[-5deg]">
+      <span class="font-black text-2xl">LET'S CONNECT</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-5xl font-black uppercase mb-6 leading-[0.9]">Ready to<br />Build<br />Something<br />Real?</h2>
+        <p class="font-mono text-sm text-gray-600 mb-6">Always happy to connect with builders.</p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black"><i class="ri-mail-line text-xl"></i></div>
+            <a href="mailto:prathameshhon2007@gmail.com" class="text-xl font-bold hover:bg-neo-blue cursor-hover">prathameshhon2007@gmail.com</a>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black"><i class="ri-phone-line text-xl"></i></div>
+            <a href="tel:+917038131310" class="text-xl font-bold hover:bg-neo-blue cursor-hover">+91-7038131310</a>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-neo-black text-white flex items-center justify-center border-2 border-black"><i class="ri-map-pin-line text-xl"></i></div>
+            <span class="text-xl font-bold">Kopargaon, Maharashtra</span>
+          </div>
+        </div>
+      </div>
+      <form class="space-y-6 bg-gray-50 p-6 border-2 border-black" onsubmit="event.preventDefault(); this.innerHTML='<div class=&quot;py-20 text-center&quot;><i class=&quot;ri-checkbox-circle-fill text-6xl text-neo-green mb-4 block&quot;></i><h3 class=&quot;text-2xl font-black uppercase&quot;>Message Received</h3><p class=&quot;font-mono text-sm mt-2&quot;>I will reach out shortly.</p></div>';">
+        <div class="flex flex-col">
+          <label class="font-mono font-bold mb-1 uppercase text-xs">Name</label>
+          <input type="text" placeholder="YOUR NAME" class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow cursor-hover" />
+        </div>
+        <div class="flex flex-col">
+          <label class="font-mono font-bold mb-1 uppercase text-xs">Email</label>
+          <input type="email" placeholder="EMAIL ADDRESS" class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow cursor-hover" />
+        </div>
+        <div class="flex flex-col">
+          <label class="font-mono font-bold mb-1 uppercase text-xs">Message</label>
+          <textarea rows="4" placeholder="WHAT'S ON YOUR MIND..." class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow resize-none cursor-hover"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard hover:bg-neo-black hover:translate-y-1 hover:shadow-none transition-all cursor-hover">SEND MESSAGE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black text-white py-16 px-4 border-t-8 border-neo-green font-mono relative overflow-hidden">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
+    <div class="col-span-1 md:col-span-2">
+      <h2 class="text-4xl font-black mb-6">PRATHAMESH.</h2>
+      <p class="text-gray-400 max-w-sm">Building things that matter. Open to SDE internships, web development projects, tech collaborations, and startup discussions.</p>
+    </div>
+    <div>
+      <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SITEMAP</h3>
+      <ul class="space-y-2 text-gray-400">
+        <li><a href="#about" class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">About</a></li>
+        <li><a href="#projects" class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Projects</a></li>
+        <li><a href="#experience" class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Experience</a></li>
+        <li><a href="#contact" class="hover:text-white hover:underline decoration-neo-pink decoration-2 cursor-hover">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SOCIALS</h3>
+      <div class="flex gap-4">
+        <a href="https://github.com/PrathameshHon" aria-label="GitHub" class="text-2xl hover:text-neo-yellow transition-colors cursor-hover"><i class="ri-github-fill"></i></a>
+        <a href="https://www.instagram.com/its_prathamesh_hon_patil/" aria-label="Instagram" class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i class="ri-instagram-line"></i></a>
+        <a href="https://www.youtube.com/@Prathamesh_Hon" aria-label="Youtube" class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i class="ri-youtube-line"></i></a>
+        <a href="mailto:prathameshhon2007@gmail.com" aria-label="Email" class="text-2xl hover:text-neo-pink transition-colors cursor-hover"><i class="ri-mail-fill"></i></a>
+        <a href="https://www.linkedin.com/in/prathameshhon" aria-label="LinkedIn" class="text-2xl hover:text-neo-blue transition-colors cursor-hover"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-16 pt-8 border-t border-gray-800 text-gray-500 text-sm">
+    <p>&copy; 2026 Prathamesh Hon</p>
+  </div>
+</footer>
+
+<script>
+  // ---- skills data (from your original site) ----
+  const skills = [
+    ["PROGRAMMING","C++"], ["PROGRAMMING","C"], ["PROGRAMMING","PYTHON"], ["PROGRAMMING","JAVA"],
+    ["CS CORE","DSA"], ["CS CORE","OOP"], ["CS CORE","DBMS"], ["CS CORE","OS"],
+    ["WEB","JAVASCRIPT"], ["WEB","CSS"], ["WEB","HTML5"],
+    ["TOOLS","VS CODE"], ["TOOLS","GITHUB"], ["TOOLS","JUPYTER"], ["TOOLS","UBUNTU"],
+  ];
+  const grid = document.getElementById('skillGrid');
+  const hoverColors = ['hover:bg-white','hover:bg-neo-yellow','hover:bg-neo-green','hover:bg-neo-pink'];
+  skills.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = `group w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 h-24 border-r-2 border-b-2 border-white/20 bg-neo-black ${hoverColors[i % hoverColors.length]} transition-all hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2`;
+    div.innerHTML = `
+      <div class="text-neo-green group-hover:text-black font-mono text-xs mb-1 opacity-50">&gt;_ ${s[0]}</div>
+      <div class="text-white group-hover:text-black font-black font-display text-xl uppercase">${s[1]}</div>`;
+    grid.appendChild(div);
+  });
+
+  // ---- custom cursor ----
+  const cursor = document.getElementById("cursor");
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+    cursor.style.transform = `translate(-50%, -50%)`;
+  });
+  document.querySelectorAll(".cursor-hover, a, button, input, textarea").forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      cursor.style.width = "50px"; cursor.style.height = "50px";
+      cursor.style.backgroundColor = "rgba(251, 255, 72, 0.4)";
+      cursor.style.border = "2px solid black";
+    });
+    el.addEventListener("mouseleave", () => {
+      cursor.style.width = "24px"; cursor.style.height = "24px";
+      cursor.style.backgroundColor = "rgba(251, 255, 72, 0.7)";
+      cursor.style.border = "2px solid black";
+    });
+  });
+
+  // ---- scroll reveal ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("active"); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+  // ---- scroll progress bar ----
+  window.addEventListener("scroll", () => {
+    let winScroll = window.pageYOffset || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+  });
+
+  // ---- preloader ----
+  const preloader = document.getElementById("preloader");
+  const preloaderPercent = document.getElementById("preloaderPercent");
+  const preloaderBar = document.getElementById("preloaderBar");
+  const cyberText = document.getElementById("cyberText");
+  const heroRevealElements = document.querySelectorAll(".hero-reveal, .hero-reveal-top");
+  document.documentElement.classList.add("is-loading");
+
+  const terminalLogs = ["INITIALIZING CORE...","LOADING BRUTALIST UI...","COMPILING SKILLS...","INDEXING PROJECTS...","STYLING TAILWIND MATRIX...","LAUNCHING PORTFOLIO..."];
+  const minLoaderDuration = 2600;
+  const loaderStartTime = performance.now();
+  let pageHasLoaded = false;
+  window.addEventListener("load", () => { pageHasLoaded = true; });
+  setTimeout(() => { pageHasLoaded = true; }, minLoaderDuration + 1500);
+
+  function finishPreloader() {
+    document.documentElement.classList.remove("is-loading");
+    if (preloader) preloader.classList.add("preloader-exit");
+    heroRevealElements.forEach((el, index) => {
+      setTimeout(() => { el.classList.add("active"); }, 350 + index * 100);
+    });
+    setTimeout(() => { if (preloader) preloader.style.display = "none"; }, 1300);
+  }
+
+  function tickPreloader() {
+    const elapsed = performance.now() - loaderStartTime;
+    const timeProgress = Math.min(100, (elapsed / minLoaderDuration) * 100);
+    const readyToFinish = pageHasLoaded && elapsed >= minLoaderDuration;
+    const shown = readyToFinish ? 100 : Math.min(99, Math.floor(timeProgress));
+    if (preloaderPercent) preloaderPercent.textContent = String(shown).padStart(2, "0") + "%";
+    if (preloaderBar) preloaderBar.style.width = shown + "%";
+    if (cyberText) {
+      const logIndex = Math.min(terminalLogs.length - 1, Math.floor((shown / 100) * terminalLogs.length));
+      cyberText.textContent = terminalLogs[logIndex];
+    }
+    if (shown >= 100) { finishPreloader(); return; }
+    requestAnimationFrame(tickPreloader);
+  }
+  requestAnimationFrame(tickPreloader);
+</script>
+</body>
+</html>
